@@ -1,0 +1,44 @@
+{
+  "silver_transformations": [
+    {
+      "column_name": "profit_margin",
+      "source": "round(((price - cost) / price) * 100, 2)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "profit_amount",
+      "source": "round(price - cost, 2)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "stock_value",
+      "source": "round(stock_quantity * cost, 2)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "is_in_stock",
+      "source": "case when stock_quantity > 0 then true else false end",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "product_name",
+      "source": "trim(product_name)",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "category",
+      "source": "lower(trim(category))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "subcategory",
+      "source": "lower(trim(subcategory))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "stock_status",
+      "source": "case when stock_quantity = 0 then 'out_of_stock' when stock_quantity < 10 then 'low_stock' else 'in_stock' end",
+      "operation": "add_column"
+    }
+  ]
+}

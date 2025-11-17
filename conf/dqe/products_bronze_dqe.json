@@ -1,0 +1,16 @@
+{
+  "bronze_rules": [
+    {
+      "name": "product_id_not_null",
+      "constraint": "product_id IS NOT NULL",
+      "action": "quarantine",
+      "tag": "validity"
+    },
+    {
+      "name": "product_name_not_null",
+      "constraint": "product_name IS NOT NULL AND length(product_name) > 0",
+      "action": "quarantine",
+      "tag": "completeness"
+    }
+  ]
+}

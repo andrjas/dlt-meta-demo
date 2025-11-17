@@ -1,0 +1,28 @@
+{
+  "silver_rules": [
+    {
+      "name": "product_id_unique",
+      "constraint": "product_id IS NOT NULL",
+      "action": "fail",
+      "tag": "accuracy"
+    },
+    {
+      "name": "valid_price",
+      "constraint": "price IS NOT NULL AND price > 0",
+      "action": "drop",
+      "tag": "validity"
+    },
+    {
+      "name": "valid_stock_quantity",
+      "constraint": "stock_quantity IS NOT NULL AND stock_quantity >= 0",
+      "action": "drop",
+      "tag": "validity"
+    },
+    {
+      "name": "price_greater_than_cost",
+      "constraint": "price >= cost",
+      "action": "drop",
+      "tag": "business_logic"
+    }
+  ]
+}

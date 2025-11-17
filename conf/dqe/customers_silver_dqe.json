@@ -1,0 +1,28 @@
+{
+  "silver_rules": [
+    {
+      "name": "customer_id_unique",
+      "constraint": "customer_id IS NOT NULL",
+      "action": "fail",
+      "tag": "accuracy"
+    },
+    {
+      "name": "valid_registration_date",
+      "constraint": "registration_date IS NOT NULL AND registration_date <= current_date()",
+      "action": "drop",
+      "tag": "validity"
+    },
+    {
+      "name": "email_not_null",
+      "constraint": "email IS NOT NULL",
+      "action": "fail",
+      "tag": "completeness"
+    },
+    {
+      "name": "valid_phone_format",
+      "constraint": "phone IS NOT NULL AND length(phone) >= 10",
+      "action": "drop",
+      "tag": "validity"
+    }
+  ]
+}

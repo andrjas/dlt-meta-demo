@@ -1,0 +1,28 @@
+{
+  "silver_rules": [
+    {
+      "name": "order_id_unique",
+      "constraint": "order_id IS NOT NULL",
+      "action": "fail",
+      "tag": "accuracy"
+    },
+    {
+      "name": "valid_order_date",
+      "constraint": "order_date IS NOT NULL AND order_date <= current_date()",
+      "action": "drop",
+      "tag": "validity"
+    },
+    {
+      "name": "valid_order_status",
+      "constraint": "order_status IN ('pending', 'confirmed', 'shipped', 'delivered', 'cancelled')",
+      "action": "drop",
+      "tag": "validity"
+    },
+    {
+      "name": "positive_total_amount",
+      "constraint": "total_amount > 0",
+      "action": "drop",
+      "tag": "validity"
+    }
+  ]
+}

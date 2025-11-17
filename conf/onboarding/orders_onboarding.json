@@ -1,0 +1,60 @@
+[
+  {
+    "data_flow_id": "orders_json_flow",
+    "data_flow_group": "order_data",
+    "source_system": "retail_system",
+    "source_format": "cloudFiles",
+    "source_details": {
+      "source_schema_path": null,
+      "source_database": null,
+      "source_table": null,
+      "source_path": "dbfs:/dlt-meta-demo/data/landing/orders/",
+      "source_query": null
+    },
+    "bronze_database": "dlt_demo",
+    "bronze_table": "orders_bronze",
+    "bronze_reader_options": {
+      "cloudFiles.format": "json",
+      "cloudFiles.inferColumnTypes": "true",
+      "cloudFiles.rescuedDataColumn": "_rescued_data",
+      "cloudFiles.schemaEvolutionMode": "addNewColumns",
+      "multiLine": "true"
+    },
+    "bronze_table_path": null,
+    "bronze_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/orders_bronze_dqe.json",
+    "bronze_database_quarantine": "dlt_demo",
+    "bronze_quarantine_table": "orders_bronze_quarantine",
+    "bronze_quarantine_table_path": null,
+    "bronze_quarantine_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "bronze_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_database": "dlt_demo",
+    "silver_table": "orders_silver",
+    "silver_cdc_apply_changes": null,
+    "silver_table_path": null,
+    "silver_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_transformation_json": "dbfs:/dlt-meta-demo/conf/silver_transformations/orders_transformations.json",
+    "silver_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/orders_silver_dqe.json",
+    "select_columns_from_table": [
+      "order_id",
+      "customer_id",
+      "order_date",
+      "order_status",
+      "total_amount",
+      "items",
+      "payment_method"
+    ],
+    "partition_columns": [
+      "order_date"
+    ],
+    "create_live_table_function": "create_streaming_live_table",
+    "version": "v1",
+    "active_flag": "Y",
+    "uc_enabled": "False"
+  }
+]

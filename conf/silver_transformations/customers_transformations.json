@@ -1,0 +1,39 @@
+{
+  "silver_transformations": [
+    {
+      "column_name": "full_name",
+      "source": "concat(first_name, ' ', last_name)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "email_domain",
+      "source": "substring_index(email, '@', -1)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "first_name",
+      "source": "upper(trim(first_name))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "last_name",
+      "source": "upper(trim(last_name))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "email",
+      "source": "lower(trim(email))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "phone",
+      "source": "regexp_replace(phone, '[^0-9]', '')",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "customer_since_days",
+      "source": "datediff(current_date(), registration_date)",
+      "operation": "add_column"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "silver_transformations": [
+    {
+      "column_name": "order_year",
+      "source": "year(order_date)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "order_month",
+      "source": "month(order_date)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "order_quarter",
+      "source": "quarter(order_date)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "order_status",
+      "source": "lower(trim(order_status))",
+      "operation": "transform_column"
+    },
+    {
+      "column_name": "item_count",
+      "source": "size(items)",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "is_large_order",
+      "source": "case when total_amount > 1000 then true else false end",
+      "operation": "add_column"
+    },
+    {
+      "column_name": "days_since_order",
+      "source": "datediff(current_date(), order_date)",
+      "operation": "add_column"
+    }
+  ]
+}

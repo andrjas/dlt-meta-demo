@@ -1,0 +1,115 @@
+# DLT Pipeline Definitions
+
+resources:
+  pipelines:
+    # Bronze and Silver Pipeline - Complete medallion architecture
+    dlt_meta_demo_bronze_silver:
+      name: "dlt-meta-demo-bronze-silver-${var.environment}"
+      target: "${var.database}"
+
+      libraries:
+        - notebook:
+            path: ../pipelines/bronze_silver_dlt_pipeline.py
+
+      configuration:
+        onboarding_file_path: "${var.base_path}/conf/onboarding/customers_onboarding.json"
+        bronze_dataflowspec_table: "bronze_dataflowspec"
+        silver_dataflowspec_table: "silver_dataflowspec"
+
+      clusters:
+        - label: default
+          num_workers: ${var.cluster_mode == "single_node" ? 0 : 2}
+          custom_tags:
+            project: dlt-meta-demo
+            environment: ${var.environment}
+
+      development: ${var.environment == "dev" ? true : false}
+      continuous: false
+      channel: CURRENT
+      photon: true
+
+      notifications:
+        - email_recipients:
+            - ${var.notification_email}
+          alerts:
+            - on-update-failure
+            - on-update-fatal-failure
+            - on-flow-failure
+
+    # Customers Pipeline - Individual dataset
+    dlt_meta_demo_customers:
+      name: "dlt-meta-demo-customers-${var.environment}"
+      target: "${var.database}"
+
+      libraries:
+        - notebook:
+            path: ../pipelines/bronze_silver_dlt_pipeline.py
+
+      configuration:
+        onboarding_file_path: "${var.base_path}/conf/onboarding/customers_onboarding.json"
+        bronze_dataflowspec_table: "customers_bronze_dataflowspec"
+        silver_dataflowspec_table: "customers_silver_dataflowspec"
+
+      clusters:
+        - label: default
+          num_workers: ${var.cluster_mode == "single_node" ? 0 : 1}
+          custom_tags:
+            project: dlt-meta-demo
+            dataset: customers
+
+      development: ${var.environment == "dev" ? true : false}
+      continuous: false
+      channel: CURRENT
+      photon: true
+
+    # Orders Pipeline - Individual dataset
+    dlt_meta_demo_orders:
+      name: "dlt-meta-demo-orders-${var.environment}"
+      target: "${var.database}"
+
+      libraries:
+        - notebook:
+            path: ../pipelines/bronze_silver_dlt_pipeline.py
+
+      configuration:
+        onboarding_file_path: "${var.base_path}/conf/onboarding/orders_onboarding.json"
+        bronze_dataflowspec_table: "orders_bronze_dataflowspec"
+        silver_dataflowspec_table: "orders_silver_dataflowspec"
+
+      clusters:
+        - label: default
+          num_workers: ${var.cluster_mode == "single_node" ? 0 : 1}
+          custom_tags:
+            project: dlt-meta-demo
+            dataset: orders
+
+      development: ${var.environment == "dev" ? true : false}
+      continuous: false
+      channel: CURRENT
+      photon: true
+
+    # Products Pipeline - Individual dataset with CDC
+    dlt_meta_demo_products:
+      name: "dlt-meta-demo-products-${var.environment}"
+      target: "${var.database}"
+
+      libraries:
+        - notebook:
+            path: ../pipelines/bronze_silver_dlt_pipeline.py
+
+      configuration:
+        onboarding_file_path: "${var.base_path}/conf/onboarding/products_onboarding.json"
+        bronze_dataflowspec_table: "products_bronze_dataflowspec"
+        silver_dataflowspec_table: "products_silver_dataflowspec"
+
+      clusters:
+        - label: default
+          num_workers: ${var.cluster_mode == "single_node" ? 0 : 1}
+          custom_tags:
+            project: dlt-meta-demo
+            dataset: products
+
+      development: ${var.environment == "dev" ? true : false}
+      continuous: false
+      channel: CURRENT
+      photon: true

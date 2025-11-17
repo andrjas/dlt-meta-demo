@@ -1,0 +1,22 @@
+{
+  "bronze_rules": [
+    {
+      "name": "customer_id_not_null",
+      "constraint": "customer_id IS NOT NULL",
+      "action": "quarantine",
+      "tag": "validity"
+    },
+    {
+      "name": "email_format_check",
+      "constraint": "email RLIKE '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'",
+      "action": "quarantine",
+      "tag": "validity"
+    },
+    {
+      "name": "valid_country",
+      "constraint": "country IS NOT NULL AND length(country) > 0",
+      "action": "quarantine",
+      "tag": "completeness"
+    }
+  ]
+}

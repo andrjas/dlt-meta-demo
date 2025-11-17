@@ -1,0 +1,58 @@
+[
+  {
+    "order_id": "ORD001",
+    "customer_id": "C001",
+    "order_date": "2024-01-15",
+    "order_status": "delivered",
+    "total_amount": 299.99,
+    "payment_method": "credit_card",
+    "items": [
+      {"product_id": "P001", "quantity": 2, "price": 149.99}
+    ]
+  },
+  {
+    "order_id": "ORD002",
+    "customer_id": "C002",
+    "order_date": "2024-01-16",
+    "order_status": "shipped",
+    "total_amount": 89.99,
+    "payment_method": "paypal",
+    "items": [
+      {"product_id": "P002", "quantity": 1, "price": 89.99}
+    ]
+  },
+  {
+    "order_id": "ORD003",
+    "customer_id": "C003",
+    "order_date": "2024-01-17",
+    "order_status": "confirmed",
+    "total_amount": 1299.99,
+    "payment_method": "credit_card",
+    "items": [
+      {"product_id": "P003", "quantity": 1, "price": 899.99},
+      {"product_id": "P004", "quantity": 2, "price": 200.00}
+    ]
+  },
+  {
+    "order_id": "ORD004",
+    "customer_id": "C004",
+    "order_date": "2024-01-18",
+    "order_status": "pending",
+    "total_amount": 149.99,
+    "payment_method": "debit_card",
+    "items": [
+      {"product_id": "P005", "quantity": 3, "price": 49.99}
+    ]
+  },
+  {
+    "order_id": "ORD005",
+    "customer_id": "C005",
+    "order_date": "2024-01-19",
+    "order_status": "delivered",
+    "total_amount": 599.99,
+    "payment_method": "credit_card",
+    "items": [
+      {"product_id": "P006", "quantity": 1, "price": 599.99}
+    ]
+  }
+]

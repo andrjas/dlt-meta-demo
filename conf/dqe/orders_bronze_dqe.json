@@ -1,0 +1,22 @@
+{
+  "bronze_rules": [
+    {
+      "name": "order_id_not_null",
+      "constraint": "order_id IS NOT NULL",
+      "action": "quarantine",
+      "tag": "validity"
+    },
+    {
+      "name": "customer_id_not_null",
+      "constraint": "customer_id IS NOT NULL",
+      "action": "quarantine",
+      "tag": "validity"
+    },
+    {
+      "name": "valid_total_amount",
+      "constraint": "total_amount IS NOT NULL AND total_amount >= 0",
+      "action": "quarantine",
+      "tag": "validity"
+    }
+  ]
+}

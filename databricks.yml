@@ -1,0 +1,53 @@
+# Databricks Asset Bundle Configuration for DLT-META Demo
+# This file defines the resources for deploying the demo to Databricks
+
+bundle:
+  name: dlt-meta-demo
+
+include:
+  - resources/*.yml
+
+# Variables that can be overridden
+variables:
+  catalog:
+    description: Unity Catalog name (leave empty for non-UC workspaces)
+    default: ""
+
+  database:
+    description: Database/Schema name for the demo
+    default: dlt_demo
+
+  base_path:
+    description: Base DBFS path for demo files
+    default: dbfs:/dlt-meta-demo
+
+# Workspace configuration
+workspace:
+  host: ${DATABRICKS_HOST}
+
+# Target environments
+targets:
+  # Development environment
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      environment: dev
+      cluster_mode: single_node
+
+  # Production environment
+  prod:
+    mode: production
+    workspace:
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      environment: prod
+      cluster_mode: enhanced_autoscaling
+
+    # Run a permission check after deployment
+    run_as:
+      service_principal_name: ${var.service_principal_name}
+
+# Resources will be defined in separate files under resources/

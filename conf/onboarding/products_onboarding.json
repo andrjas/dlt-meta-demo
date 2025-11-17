@@ -1,0 +1,64 @@
+[
+  {
+    "data_flow_id": "products_delta_flow",
+    "data_flow_group": "product_data",
+    "source_system": "inventory_system",
+    "source_format": "delta",
+    "source_details": {
+      "source_schema_path": null,
+      "source_database": "source_db",
+      "source_table": "products_raw",
+      "source_path": null,
+      "source_query": null
+    },
+    "bronze_database": "dlt_demo",
+    "bronze_table": "products_bronze",
+    "bronze_reader_options": {
+      "readChangeFeed": "false"
+    },
+    "bronze_table_path": null,
+    "bronze_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/products_bronze_dqe.json",
+    "bronze_database_quarantine": "dlt_demo",
+    "bronze_quarantine_table": "products_bronze_quarantine",
+    "bronze_quarantine_table_path": null,
+    "bronze_quarantine_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "bronze_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_database": "dlt_demo",
+    "silver_table": "products_silver",
+    "silver_cdc_apply_changes": {
+      "keys": ["product_id"],
+      "sequence_by": "updated_at",
+      "scd_type": "1",
+      "apply_as_deletes": "operation = 'DELETE'",
+      "except_column_list": ["operation", "_rescued_data"]
+    },
+    "silver_table_path": null,
+    "silver_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_transformation_json": "dbfs:/dlt-meta-demo/conf/silver_transformations/products_transformations.json",
+    "silver_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/products_silver_dqe.json",
+    "select_columns_from_table": [
+      "product_id",
+      "product_name",
+      "category",
+      "subcategory",
+      "price",
+      "cost",
+      "stock_quantity",
+      "supplier_id",
+      "updated_at"
+    ],
+    "partition_columns": [
+      "category"
+    ],
+    "create_live_table_function": "create_streaming_live_table",
+    "version": "v1",
+    "active_flag": "Y",
+    "uc_enabled": "False"
+  }
+]

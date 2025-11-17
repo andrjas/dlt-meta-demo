@@ -1,0 +1,4 @@
+customer_id,first_name,last_name,email,phone,address,city,state,zip_code,country,registration_date
+C011,Sarah,Williams,sarah.williams@email.com,555-0111,852 Oak St,Austin,TX,73301,USA,2023-11-05
+,Thomas,Moore,invalid-email,555-0112,963 Pine Ave,Jacksonville,FL,32099,USA,2023-12-01
+C013,Nancy,Jackson,nancy.jackson@email.com,555-0113,159 Elm Rd,San Francisco,CA,94101,,2024-01-10

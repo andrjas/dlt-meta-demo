@@ -1,0 +1,11 @@
+customer_id STRING,
+first_name STRING,
+last_name STRING,
+email STRING,
+phone STRING,
+address STRING,
+city STRING,
+state STRING,
+zip_code STRING,
+country STRING,
+registration_date DATE

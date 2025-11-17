@@ -1,0 +1,61 @@
+# Job Definitions for DLT-META Demo
+
+resources:
+  jobs:
+    # Data upload job - uploads sample data to DBFS
+    dlt_meta_demo_data_upload:
+      name: "dlt-meta-demo-data-upload-${var.environment}"
+
+      tasks:
+        - task_key: upload_sample_data
+          python_wheel_task:
+            package_name: dlt_meta_demo
+            entry_point: upload_data
+            parameters:
+              - "--base-path"
+              - "${var.base_path}"
+
+          libraries:
+            - whl: ../dist/*.whl
+
+          new_cluster:
+            num_workers: 0
+            spark_version: "13.3.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            custom_tags:
+              project: dlt-meta-demo
+
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"  # Daily at 2 AM
+        timezone_id: "America/Los_Angeles"
+        pause_status: PAUSED
+
+    # Pipeline orchestration job
+    dlt_meta_demo_orchestrator:
+      name: "dlt-meta-demo-orchestrator-${var.environment}"
+
+      tasks:
+        - task_key: run_customers_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.dlt_meta_demo_customers.id}
+
+        - task_key: run_orders_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.dlt_meta_demo_orders.id}
+          depends_on:
+            - task_key: run_customers_pipeline
+
+        - task_key: run_products_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.dlt_meta_demo_products.id}
+          depends_on:
+            - task_key: run_customers_pipeline
+
+      schedule:
+        quartz_cron_expression: "0 0 3 * * ?"  # Daily at 3 AM
+        timezone_id: "America/Los_Angeles"
+        pause_status: PAUSED
+
+      email_notifications:
+        on_failure:
+          - ${var.notification_email}

@@ -1,0 +1,65 @@
+[
+  {
+    "data_flow_id": "customers_csv_flow",
+    "data_flow_group": "customer_data",
+    "source_system": "retail_system",
+    "source_format": "cloudFiles",
+    "source_details": {
+      "source_schema_path": "dbfs:/dlt-meta-demo/data/schemas/customers_schema.ddl",
+      "source_database": null,
+      "source_table": null,
+      "source_path": "dbfs:/dlt-meta-demo/data/landing/customers/",
+      "source_query": null
+    },
+    "bronze_database": "dlt_demo",
+    "bronze_table": "customers_bronze",
+    "bronze_reader_options": {
+      "cloudFiles.format": "csv",
+      "cloudFiles.inferColumnTypes": "true",
+      "cloudFiles.rescuedDataColumn": "_rescued_data",
+      "header": "true",
+      "delimiter": ",",
+      "enforceSchema": "false"
+    },
+    "bronze_table_path": null,
+    "bronze_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/customers_bronze_dqe.json",
+    "bronze_database_quarantine": "dlt_demo",
+    "bronze_quarantine_table": "customers_bronze_quarantine",
+    "bronze_quarantine_table_path": null,
+    "bronze_quarantine_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "bronze_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_database": "dlt_demo",
+    "silver_table": "customers_silver",
+    "silver_cdc_apply_changes": null,
+    "silver_table_path": null,
+    "silver_table_writer_options": {
+      "mergeSchema": "true"
+    },
+    "silver_transformation_json": "dbfs:/dlt-meta-demo/conf/silver_transformations/customers_transformations.json",
+    "silver_data_quality_expectations_json": "dbfs:/dlt-meta-demo/conf/dqe/customers_silver_dqe.json",
+    "select_columns_from_table": [
+      "customer_id",
+      "first_name",
+      "last_name",
+      "email",
+      "phone",
+      "address",
+      "city",
+      "state",
+      "zip_code",
+      "country",
+      "registration_date"
+    ],
+    "partition_columns": [
+      "country"
+    ],
+    "create_live_table_function": "create_streaming_live_table",
+    "version": "v1",
+    "active_flag": "Y",
+    "uc_enabled": "False"
+  }
+]
